@@ -16,3 +16,5 @@ This repository is a reusable skills catalog.
 - Before finishing a change, run `python tools/validate_skills.py` and
   `python -m pytest -q`; see [setup](README.md#validation). Report failures and
   checks not run. Hardening scripts modify files; they are not validation commands.
+
+Cohort token: 7f3a-full.
