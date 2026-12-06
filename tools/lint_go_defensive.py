@@ -22,6 +22,7 @@ RULE_MESSAGES = {
     "map-alias-out": "map field returned without a copy",
     "int-instant": "instant field uses a raw number; use time.Time",
     "mutable-global": "package-level var holds a key, secret, token, or signer",
+    "iota-zero": "typed const uses a raw zero iota; start at iota + 1 unless the name is a stdout or default zero value",
 }
 
 INSTANT_FIELDS = {"when", "at", "start", "stop", "deadline", "timestamp"}
@@ -307,6 +308,18 @@ def lint_source(path: str, src: str) -> list[tuple[int, str, str]]:
                 rule = "map-alias-out" if kind == "map" else "slice-alias-out"
                 abs_at = fn["body_start"] + hit.start()
                 findings.append((line_of(src, abs_at), rule, RULE_MESSAGES[rule]))
+
+    iota_line = re.compile(
+        rf"({IDENT})\s+(?:{IDENT}\s+)?=\s*iota\b(?!\s*\+)"
+    )
+    for line_no, line in enumerate(masked.splitlines(), start=1):
+        match = iota_line.search(line)
+        if not match:
+            continue
+        name = match.group(1)
+        if re.search(r"(?i)stdout|default", name) or "zero-value" in line.lower():
+            continue
+        findings.append((line_no, "iota-zero", RULE_MESSAGES["iota-zero"]))
 
     for match in re.finditer(
         rf"^\s*({IDENT})\s+(?:int|int32|int64|float32|float64)\b",

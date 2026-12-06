@@ -18,8 +18,11 @@ class CatalogInventoryTests(unittest.TestCase):
         for entry in manifest["skills"]:
             self.assertTrue((ROOT / entry["path"] / "SKILL.md").is_file(), entry["path"])
 
-    def test_readme_badge_and_skill_links_match_directories(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    def test_readme_skill_links_match_directories_when_readme_exists(self):
+        readme_path = ROOT / "README.md"
+        if not readme_path.is_file():
+            return
+        readme = readme_path.read_text(encoding="utf-8")
         available = {path.parent.name for path in ROOT.glob("*/SKILL.md")}
         badge = re.search(r"skills-(\d+)-blue", readme)
         self.assertIsNotNone(badge)

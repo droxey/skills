@@ -92,6 +92,26 @@ class LintGoDefensiveTests(unittest.TestCase):
         self.assertIn("int-instant", found)
         self.assertIn("mutable-global", found)
 
+    def test_flags_raw_iota_zero_and_allows_stdout_default(self):
+        src = (
+            "package p\n"
+            "const (\n"
+            "  OpAdd Op = iota\n"
+            "  OpSub\n"
+            ")\n"
+            "const (\n"
+            "  LogToStdout Dest = iota\n"
+            "  LogToFile\n"
+            ")\n"
+            "const (\n"
+            "  OpAdd Op = iota + 1\n"
+            "  OpSub\n"
+            ")\n"
+        )
+        found = lint_source("sample.go", src)
+        flagged = [rule for line, rule, _ in found if rule == "iota-zero"]
+        self.assertEqual(flagged, ["iota-zero"])
+
     def test_allows_time_and_sentinels(self):
         src = "package p\ntype Event struct {\n  When time.Time\n}\nvar ErrMissing = errors.New(\"missing\")\n"
         found = rules(src)
@@ -114,6 +134,7 @@ class LintGoDefensiveTests(unittest.TestCase):
                 "map-alias-in",
                 "map-alias-out",
                 "mutable-global",
+                "iota-zero",
             }
             <= found
         )
