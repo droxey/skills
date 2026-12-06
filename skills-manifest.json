@@ -76,10 +76,6 @@
       "path": "human-design-gene-keys"
     },
     {
-      "name": "humanize",
-      "path": "humanize"
-    },
-    {
       "name": "improve",
       "path": "improve"
     },

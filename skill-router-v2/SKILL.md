@@ -79,7 +79,6 @@ Q10: WRITE / EDIT — what kind of writing?
 │   ├─ MIDDLE STAGE: assemble fragments into beats → `writing-beats`
 │   └─ FINAL STAGE: shape into article, paragraph by paragraph → `writing-shape`
 ├─ EDIT / IMPROVE an existing article → `edit-article`
-├─ REMOVE AI PATTERNS from text (make it sound human) → `humanize`
 ├─ ROUTE MARKDOWN to teaching or general format → `markdown-mode-router`
 └─ GENERATE LESSON ASSETS in Dani's teacher voice → `dani-roxberrys-teaching-voice`
 
