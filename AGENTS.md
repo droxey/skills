@@ -16,3 +16,5 @@ This repository is a reusable skills catalog.
 - Before finishing a change, run `python tools/validate_skills.py` and
   `python -m pytest -q`; see [setup](README.md#validation). Report failures and
   checks not run. Hardening scripts modify files; they are not validation commands.
+
+- For every file-producing book-to-skill round, follow [the checkpoint rule](book-to-skill/AGENTS.md): save, stage, commit, push, and verify before finishing.
