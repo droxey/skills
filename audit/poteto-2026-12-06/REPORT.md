@@ -6,7 +6,7 @@ The one ablation task ran in start-course. This repo's text was not in that test
 
 ## Inventory
 
-The count is `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `TEACHING-FLEET.md`, and architecture markdown outside `research/`.
+The count covers every tracked `AGENTS.md`, `CLAUDE.md`, and `SKILL.md` file at the audit head. That is 2 root instruction files and 41 `SKILL.md` files. Other markdown is not counted, including the design document `docs/superpowers/plans/2026-07-19-product-reverse-engineering-design.md`. Reproduce the count with `git ls-files | grep -E '(^|/)(AGENTS|CLAUDE|SKILL)\.md$'` at that commit.
 
 | Item | Value |
 | --- | ---: |
@@ -15,7 +15,7 @@ The count is `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `TEACHING-FLEET.md`, and arch
 
 ## Runs
 
-No replicate opened a file in this repo. VERIFIED from the six start-course transcripts: every `read_file` path was under `/tmp/ablation`.
+No replicate opened a file in this repo. VERIFIED from the six start-course transcripts: every `read_file` path was under `/tmp/ablation`. That directory held the run workspaces on the audit machine. The six transcripts were not committed, so no repo path points to them.
 
 ## Jev
 
