@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Only these skills promise single-file Nebula use and portable delegation.
 SKILLS = [
     ROOT / name / "SKILL.md"
-    for name in ("dani-teaching-voice", "product-reverse-engineering")
+    for name in ("product-reverse-engineering",)
 ]
 
 
@@ -16,7 +16,6 @@ def body(path: Path) -> str:
 
 def test_every_checked_out_skill_is_nebula_upload_compatible() -> None:
     assert {path.parent.name for path in SKILLS} == {
-        "dani-teaching-voice",
         "product-reverse-engineering",
     }
 
@@ -52,13 +51,6 @@ def test_every_skill_has_a_portable_delegation_contract() -> None:
         skill = body(path).lower()
         for phrase in required:
             assert phrase in skill, (path, phrase)
-
-
-def test_teaching_pipeline_preserves_order_and_parallelizes_only_safe_work() -> None:
-    skill = body(ROOT / "dani-teaching-voice" / "SKILL.md")
-    assert "examples.md → slides.md → speaker-notes.md" in skill
-    assert "privacy, drift, and voice audits in parallel" in skill
-    assert "severity, artifact, location, evidence, and proposed correction" in skill
 
 
 def test_router_keeps_route_and_phase_gates_with_parent() -> None:

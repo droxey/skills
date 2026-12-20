@@ -4,7 +4,7 @@
 
 **Status:** Implemented with Nebula-first compatibility
 
-**Scope:** The two tracked skills: `dani-teaching-voice` and `product-reverse-engineering`
+**Scope:** The tracked skill: `product-reverse-engineering`
 
 ## Implementation outcome
 
@@ -34,10 +34,9 @@ Make every tracked skill able to delegate independent work to subagents on any a
 
 ## Repository review
 
-- Git tracks two `SKILL.md` files, although `skills-manifest.json` lists many catalog entries whose folders are absent from this checkout. This plan therefore covers tracked skills only; absent catalog entries need restoration or a separate source-of-truth decision before they can be reviewed.
-- `dani-teaching-voice` has separable generation and audit work, but its examples → slides → notes order creates dependencies that must remain serial between stages.
+- Git tracks one `SKILL.md` file, although `skills-manifest.json` lists many catalog entries whose folders are absent from this checkout. This plan therefore covers tracked skills only; absent catalog entries need restoration or a separate source-of-truth decision before they can be reviewed.
 - `product-reverse-engineering` already routes atomic phases and requires reviewed handoffs. Parallel execution must not bypass its authorization, dependency, provenance, license, or rights gates.
-- Existing product-router tests provide a strong regression baseline. The teaching-voice skill has no automated contract tests yet.
+- Existing product-router tests provide a strong regression baseline.
 
 ## Best-practice delegation contract
 
@@ -68,35 +67,10 @@ This capability-based language is portable across platforms and avoids brittle t
 
 - Enumerate tracked `SKILL.md` files rather than trusting absent manifest paths.
 - Require each skill to state capability detection, serial fallback, bounded concurrency, parent review, and no shared-file ownership.
-- Require domain-specific invariants: teaching asset order for the teaching skill; gated, reviewed phase handoffs for the router.
+- Require domain-specific invariants: gated, reviewed phase handoffs for the router.
 - Keep assertions semantic enough to allow clear wording improvements without pinning entire paragraphs.
 
 **Exit criteria:** The new tests fail for missing delegation contracts while all existing tests retain their baseline result.
-
-### Phase 2 — Optimize `dani-teaching-voice`
-
-**Task:** Add safe delegation around its dependency chain without changing lesson authority.
-
-**Files:**
-
-- Modify `dani-teaching-voice/SKILL.md`.
-
-**Delegation design:**
-
-- Keep the parent responsible for normalizing objectives and freezing the lesson brief.
-- Optionally fan out independent example candidates by objective; the parent reviews and merges them into `examples.md`.
-- Generate `slides.md` only after examples are accepted, then generate `speaker-notes.md` only after slides are accepted.
-- After all required assets exist, run privacy, drift, and voice audits in parallel because they are read-only checks over stable artifacts.
-- Give each audit a structured finding format: severity, artifact, location, evidence, and proposed correction.
-- Keep final corrections and release approval with the parent.
-
-**Tests:**
-
-- Run the repository contract suite.
-- Validate the skill with `quick_validate.py`.
-- Forward-test once with delegation available and once with a simulated no-delegation runtime; compare required artifacts and ordering.
-
-**Rollback:** Revert this skill's single implementation commit. The original serial workflow remains the fallback throughout.
 
 ### Phase 3 — Optimize `product-reverse-engineering`
 
@@ -131,7 +105,7 @@ This capability-based language is portable across platforms and avoids brittle t
 
 **Task:** Do not edit absent skills. Open a separate decision item to either restore the manifest-listed skill folders or mark the manifest as an inventory of external/unavailable skills.
 
-After that decision, apply Phases 1–3 to each restored skill in separate, reviewable changes. Do not weaken the tracked-file test to claim coverage for files that are not present.
+After that decision, apply Phases 1 and 3 to each restored skill in separate, reviewable changes. Do not weaken the tracked-file test to claim coverage for files that are not present.
 
 ## Validation matrix
 
@@ -158,8 +132,7 @@ After that decision, apply Phases 1–3 to each restored skill in separate, revi
 ## Recommended commit sequence
 
 1. `test: define cross-platform subagent contract`
-2. `feat: add safe teaching asset delegation`
-3. `feat: add gated product analysis delegation`
-4. Separate catalog reconciliation commits only after the source-of-truth decision
+2. `feat: add gated product analysis delegation`
+3. Separate catalog reconciliation commits only after the source-of-truth decision
 
 Each implementation commit should be independently revertible and leave the serial path operational.

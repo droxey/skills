@@ -56,14 +56,6 @@ CURATED = {
         example="Pick a Codespace only when the task needs a runtime; otherwise use a lighter mode and return the plan.",
         success="The chosen mode is the lightest one that satisfies the task's actual requirements.",
     ),
-    "dani-teaching-voice": dict(
-        desc="Use when generating lesson assets in Dani's builder-teacher voice from a plan or outline.",
-        purpose="Produce lesson materials that read in Dani's teaching voice without a live transcript.",
-        inputs="A lesson plan, topic outline, or course materials.",
-        outputs="Examples, slides, and speaker notes in the precomputed teaching voice.",
-        example="Generate examples, then slides and speaker notes for a topic outline in the builder-teacher voice.",
-        success="The output stays on-voice and aligns with the plan without requesting a transcript.",
-    ),
     "fleet-audit-patterns": dict(
         desc="Use when auditing a fleet of agents for toolkit overlap, duplication, and coverage gaps.",
         purpose="Run a consistent fleet audit covering overlap, duplication, and gaps.",

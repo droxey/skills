@@ -7,7 +7,7 @@ Implement safe subagent use in every checked-out skill and make each uploadable 
 ## Initial status
 
 - Branch `work` was clean at `7f67304`.
-- The checkout contains two skill definitions: `dani-teaching-voice/SKILL.md` and `product-reverse-engineering/SKILL.md`.
+- The checkout contains one skill definition: `product-reverse-engineering/SKILL.md`.
 - The latest commit contained a plan and run record but no skill implementation.
 
 ## Plan

@@ -100,7 +100,6 @@ to the user's request. If no skill clearly applies, proceed without one.
 - [code](code/SKILL.md)
 - [code-review](code-review/SKILL.md)
 - [codespace-operator-v2](codespace-operator-v2/SKILL.md)
-- [dani-teaching-voice](dani-teaching-voice/SKILL.md)
 - [drive-motivation](drive-motivation/SKILL.md)
 - [essence](essence/SKILL.md)
 - [essence-commit](essence-commit/SKILL.md)

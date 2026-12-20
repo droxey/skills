@@ -80,8 +80,7 @@ Q10: WRITE / EDIT — what kind of writing?
 │   └─ FINAL STAGE: shape into article, paragraph by paragraph → `writing-shape`
 ├─ EDIT / IMPROVE an existing article → `edit-article`
 ├─ REMOVE AI PATTERNS from text (make it sound human) → `humanize`
-├─ ROUTE MARKDOWN to teaching or general format → `markdown-mode-router`
-└─ GENERATE LESSON ASSETS in Dani's teacher voice → `dani-teaching-voice`
+└─ ROUTE MARKDOWN to teaching or general format → `markdown-mode-router`
 
 Q11: CODE — structured coding workflow?
 ├─ FULL WORKFLOW (discuss, plan, spec, test-first, verify, review, mutation test, docs) → `code`

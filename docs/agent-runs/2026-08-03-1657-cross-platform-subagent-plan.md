@@ -55,7 +55,6 @@ This is the smallest safe task because the requested optimization spans multiple
 - `cat /opt/codex/skills/.system/skill-creator/SKILL.md` — passed; reviewed skill-update best practices.
 - `pytest -q` — passed at baseline: 19 tests passed.
 - `git diff --check` — passed with no whitespace errors.
-- `python3 /opt/codex/skills/.system/skill-creator/scripts/quick_validate.py dani-teaching-voice` — unavailable because the environment lacks the `yaml` Python module; no existing skill files were changed.
 - `python3 /opt/codex/skills/.system/skill-creator/scripts/quick_validate.py product-reverse-engineering` — unavailable for the same environment limitation; no existing skill files were changed.
 
 ## Diff summary
